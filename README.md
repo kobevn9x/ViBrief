@@ -88,6 +88,7 @@ Phím tắt đang dùng hiện ở cuối popup và trong tab **Cài đặt** �
 
 ### Dịch song ngữ trên trang
 
+- Chọn **ngôn ngữ đích** ở tab **Dịch** → *Dịch nội dung trang sang*: **Tiếng Việt** (mọi đoạn không phải tiếng Việt được dịch sang Việt, kể cả tiếng Hàn, Nhật, Pháp…), **English** (mọi đoạn được dịch sang English; đoạn đã là English được giữ nguyên) hoặc **Tự động** (đoạn tiếng Việt → English, còn lại → Tiếng Việt). Đổi lựa chọn khi đang dịch thì trang được dịch lại ngay. Lựa chọn này cũng áp dụng cho **Dịch đoạn này**, chuột phải → *Dịch đoạn đã chọn* và ô **Dịch nhanh**; riêng các chỗ tự nhập này, nếu văn bản đã ở đúng ngôn ngữ đích thì dịch sang ngôn ngữ còn lại.
 - Bản dịch hiện ngay dưới từng đoạn. Chữ ngắn trong menu, thanh điều hướng, tab, ô bảng… được dịch **cùng dòng** (vd. *Home · Trang chủ*) để không làm vỡ bố cục trang.
 - Dịch cả nội dung trong web component (Shadow DOM), nội dung ẩn khi mới bật (tab, mục thu gọn — dịch khi bạn mở ra) và nội dung trang tự cập nhật. Không dịch nội dung trong iframe, ô nhập liệu, khối code.
 - Đoạn dịch lỗi (vd. Google tạm giới hạn lượt gọi) được tự thử lại; số đoạn lỗi hiện trên badge góc phải dưới.
@@ -96,7 +97,7 @@ Phím tắt đang dùng hiện ở cuối popup và trong tab **Cài đặt** �
 ### Tóm tắt đoạn bôi đen
 
 - Bôi đen một đoạn **dài hơn 100 ký tự** → hai nút nhỏ **Tóm tắt đoạn này** và **Dịch đoạn này** hiện ngay dưới vùng chọn; bấm tóm tắt thì thẻ kết quả hiện cạnh đoạn đó và **chỉ đoạn đó** được gửi cho AI, bấm dịch thì popup bản dịch hiện ngay dưới đoạn.
-- Bản dịch chỉ bắt đầu khi bạn bấm **Dịch đoạn này** (bôi đen để sao chép hay rê chuột qua nút thì không gửi gì đi) và dùng đúng **bộ máy dịch** và **chiều dịch** bạn chọn ở tab **Dịch**; với bộ máy AI, chữ hiện dần trong popup thay vì chờ dịch xong.
+- Bản dịch chỉ bắt đầu khi bạn bấm **Dịch đoạn này** (bôi đen để sao chép hay rê chuột qua nút thì không gửi gì đi) và dùng đúng **bộ máy dịch** và **ngôn ngữ đích** bạn chọn ở tab **Dịch**; với bộ máy AI, chữ hiện dần trong popup thay vì chờ dịch xong.
 - Khi đang bôi đen đoạn đủ dài, nút nổi, popup (icon hoặc `Alt+S`), nút **Tóm tắt trang này** trong Side Panel và chuột phải → *Tóm tắt đoạn đã chọn* cũng chỉ tóm tắt đoạn đó. Đoạn ngắn hơn 100 ký tự thì không hiện nút và vẫn tóm tắt cả trang.
 - Đoạn ngắn được tóm tắt gọn hơn (ít ý hơn). Kết quả của đoạn chọn không lưu bộ nhớ đệm, nên không ảnh hưởng bản tóm tắt cả trang đã có.
 - Không hiện nút khi bôi đen trong ô nhập liệu. Nút ẩn đi khi bỏ chọn, cuộn trang hoặc nhấn `Esc`; tắt cùng tuỳ chọn **Hiện nút tóm tắt nổi trên trang**.
@@ -197,6 +198,10 @@ Extension **không có máy chủ riêng**, không có analytics, không thu th�
 - Tóm tắt đoạn bôi đen chỉ đọc vùng chọn ở trang chính (không đọc vùng chọn trong iframe hay trong ô nhập liệu).
 
 ## Thay đổi
+
+### v1.3.11
+- **Chọn ngôn ngữ đích khi dịch trang:** tab **Dịch** có thanh **Tự động | Tiếng Việt | English** thay cho ô "Chiều dịch". Chọn **English** giờ dịch được cả trang tiếng Hàn, Nhật, Pháp… sang English (trước đây chỉ dịch được phần tiếng Việt); chọn **Tiếng Việt** dịch mọi ngôn ngữ khác sang Việt.
+- Ô **Dịch nhanh** và popup **Dịch đoạn này** tự đảo chiều khi văn bản đã ở ngôn ngữ đích (vd. đích English mà bạn dán tiếng Anh thì dịch sang Tiếng Việt).
 
 ### v1.3.10
 - **Sửa lỗi:** bôi đen để sao chép rồi rê chuột qua nút **Dịch đoạn này** không còn tự gửi đoạn đó đi dịch (và tốn lượt gọi API). Giờ chỉ dịch khi bạn bấm nút, theo đúng bộ máy dịch chọn ở tab **Dịch**. Đổi lại, bản dịch không còn được chuẩn bị sẵn trước khi bấm.

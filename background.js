@@ -1,5 +1,5 @@
 import { getSettings, hasLLMKey } from "./lib/settings.js";
-import { translateBatch, translateStream, targetFor } from "./lib/translate.js";
+import { translateBatch, translateStream, targetForManual } from "./lib/translate.js";
 import { canAccess, extractPage, getSelectionText, isLongSelection, MIN_SELECTION } from "./lib/extract.js";
 import { summarizePage } from "./lib/summarize.js";
 import { renderSummaryHTML, getCachedSummary, setCachedSummary, clearCachedSummary, cacheKey } from "./lib/summary-view.js";
@@ -69,7 +69,7 @@ async function prepareSelection(rawText) {
   const text = normalizeSel(rawText);
   if (!text) return null;
   const s = await getSettings();
-  const target = targetFor(text, s.translateDirection);
+  const target = targetForManual(text, s.translateDirection);
   startSelJob(s, text, target);
   return { text, target };
 }
@@ -237,7 +237,7 @@ chrome.runtime.onConnect.addListener((port) => {
       const text = normalizeSel(msg?.text);
       if (!text) throw new Error("Chưa có đoạn nào được chọn.");
       const s = await getSettings();
-      const target = msg?.target === "vi" || msg?.target === "en" ? msg.target : targetFor(text, s.translateDirection);
+      const target = msg?.target === "vi" || msg?.target === "en" ? msg.target : targetForManual(text, s.translateDirection);
       job = startSelJob(s, text, target);
       if (job.result != null) return post({ type: "done", text: job.result });
       if (job.error) return post({ type: "error", error: job.error });

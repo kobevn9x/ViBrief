@@ -90,6 +90,7 @@ The active shortcuts are shown at the bottom of the popup and in **Cài đặt**
 
 ### Bilingual translation on the page
 
+- Pick the **target language** in the **Dịch** tab → *Dịch nội dung trang sang*: **Tiếng Việt** (every non-Vietnamese paragraph is translated into Vietnamese, including Korean, Japanese, French…), **English** (every paragraph is translated into English; paragraphs already in English are left as they are) or **Auto** (Vietnamese → English, anything else → Vietnamese). Changing it while a page is being translated re-translates the page right away. The choice also applies to **Dịch đoạn này**, right-click → *Dịch đoạn đã chọn* and the **Dịch nhanh** box; for those manual inputs only, text already in the target language is translated into the other language instead.
 - The translation appears right under each paragraph. Short text in menus, navigation bars, tabs, table cells… is translated **on the same line** (e.g. *Home · Trang chủ*) so the page layout doesn't break.
 - Also translates content inside web components (Shadow DOM), content that is hidden when you turn it on (tabs, collapsed sections: translated when you open them) and content the page updates by itself. Content inside iframes, input fields and code blocks is not translated.
 - Paragraphs that fail to translate (e.g. Google temporarily rate-limits requests) are retried automatically; the number of failed paragraphs is shown on the badge at the bottom right.
@@ -98,7 +99,7 @@ The active shortcuts are shown at the bottom of the popup and in **Cài đặt**
 ### Summarizing highlighted text
 
 - Highlight text **longer than 100 characters** → two small buttons, **Tóm tắt đoạn này** and **Dịch đoạn này**, appear right below the selection. Summarize shows the result card next to that text and sends **only that text** to the AI; translate shows the translation popup right next to it.
-- Translation starts only when you click **Dịch đoạn này** (highlighting text to copy it or moving the mouse across the button sends nothing). It uses the **translation engine** and **direction** you chose in the **Dịch** tab; with the AI engine, the text appears word by word in the popup instead of after the whole translation is done.
+- Translation starts only when you click **Dịch đoạn này** (highlighting text to copy it or moving the mouse across the button sends nothing). It uses the **translation engine** and **target language** you chose in the **Dịch** tab; with the AI engine, the text appears word by word in the popup instead of after the whole translation is done.
 - While a long enough selection is active, the floating button, the popup (icon or `Alt+S`), the **Tóm tắt trang này** button in the Side Panel and right-click → *Tóm tắt đoạn đã chọn* also summarize only that text. Selections shorter than 100 characters show no buttons and the whole page is summarized.
 - Short selections get a more compact summary (fewer points). Selection summaries are not cached, so they don't affect an existing summary of the whole page.
 - The buttons don't appear for selections inside input fields. They hide when you clear the selection, scroll or press `Esc`, and are turned off together with the **Hiện nút tóm tắt nổi trên trang** (*Show the floating summary button*) option.
@@ -199,6 +200,10 @@ The extension has **no server of its own**, no analytics, and collects no data. 
 - Summarizing highlighted text reads only the selection in the main page (not selections inside iframes or input fields).
 
 ## Changelog
+
+### v1.3.11
+- **Choose the target language when translating a page:** the **Dịch** tab now has an **Auto | Tiếng Việt | English** control instead of the "Chiều dịch" dropdown. **English** now translates whole Korean, Japanese, French… pages into English (before, only the Vietnamese parts were translated); **Tiếng Việt** translates every other language into Vietnamese.
+- **Dịch nhanh** and the **Dịch đoạn này** popup flip the direction when the text is already in the target language (e.g. target English and you paste English → translated to Vietnamese).
 
 ### v1.3.10
 - **Fix:** highlighting text to copy it and moving the mouse across **Dịch đoạn này** no longer sends that text for translation (or uses up API calls). Translation now starts only when you click the button, using the translation engine chosen in the **Dịch** tab. As a result, the translation is no longer prepared ahead of the click.

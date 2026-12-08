@@ -8,7 +8,7 @@
   const MSG_RELOAD = "Extension vừa được cập nhật – hãy tải lại trang.";
   const MSG_PANEL_HINT = "Nhấn Alt+S rồi bấm “Mở bảng đầy đủ”.";
   const SEL_TITLE = "Tóm tắt đoạn đã bôi đen (Lan Brieft)";
-  const TR_TITLE = "Dịch đoạn đã bôi đen Anh ⇄ Việt (Lan Brieft)";
+  const TR_TITLE = "Dịch đoạn đã bôi đen sang Tiếng Việt / English (Lan Brieft)";
   // lib/core.js được nạp trước file này (manifest content_scripts); MIN_SELECTION = ngưỡng tóm tắt riêng đoạn bôi đen
   const { MIN_SELECTION, cardPlacement } = globalThis.__tldrviCore;
   // icons/icon48.png dạng data URI (giữ đồng bộ nếu đổi icon)

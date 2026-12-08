@@ -77,14 +77,15 @@
       </div>
       <button class="switch" id="btnBilingual" role="switch" aria-checked="false" aria-label="Bật/tắt dịch song ngữ"><span></span></button>
     </div>
+    <div class="field">
+      <span id="translateDirectionLabel">Dịch nội dung trang sang</span>
+      <div class="seg" id="translateDirection" role="radiogroup" aria-labelledby="translateDirectionLabel">
+        <button type="button" role="radio" aria-checked="false" data-value="auto" title="Tự nhận diện từng đoạn: tiếng Việt → English, còn lại → Tiếng Việt">Tự động</button>
+        <button type="button" role="radio" aria-checked="false" data-value="en2vi" title="Mọi ngôn ngữ khác → Tiếng Việt">Tiếng Việt</button>
+        <button type="button" role="radio" aria-checked="false" data-value="vi2en" title="Mọi ngôn ngữ khác → English">English</button>
+      </div>
+    </div>
     <div class="row">
-      <label class="field">Chiều dịch
-        <select id="translateDirection">
-          <option value="auto">Tự động (Anh ⇄ Việt)</option>
-          <option value="en2vi">Anh → Việt</option>
-          <option value="vi2en">Việt → Anh</option>
-        </select>
-      </label>
       <label class="field">Bộ máy dịch
         <select id="translateEngine">
           <option value="google">Google (miễn phí)</option>

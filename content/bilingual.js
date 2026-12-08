@@ -12,7 +12,7 @@
   }
 
   // lib/core.js được nạp trước file này (executeScript files) – phần thuần dùng chung với service worker
-  const { MAX_LEN, isVietnamese, targetFor: targetForDir, anchorFrom, rankOf } = globalThis.__tldrviCore;
+  const { MAX_LEN, isVietnamese, targetFor: targetForDir, targetForManual, anchorFrom, rankOf } = globalThis.__tldrviCore;
 
   const SKIP_SEL = "script, style, noscript, template, code, pre, kbd, samp, textarea, input, select, option, button, svg, math, canvas, iframe, [contenteditable=''], [contenteditable='true'], .tldrvi-tr, .tldrvi-badge, .tldrvi-pop, [translate='no'], .notranslate";
   const OURS_SEL = ".tldrvi-tr, .tldrvi-badge, .tldrvi-pop";
@@ -137,9 +137,10 @@ h1 > .tldrvi-tr, h2 > .tldrvi-tr, h3 > .tldrvi-tr { font-size: 0.8em !important;
     u.span = null;
   }
 
+  // Đích Tiếng Việt: bỏ qua đoạn đã là tiếng Việt. Đích English: gửi mọi đoạn (kể cả Hàn/Nhật/Pháp…);
+  // đoạn đã là English được máy dịch trả nguyên văn → trạng thái "same", không chèn span.
   function directionOk(text) {
     if (state.direction === "en2vi" && isVietnamese(text)) return false;
-    if (state.direction === "vi2en" && !isVietnamese(text)) return false;
     return true;
   }
 
@@ -473,7 +474,7 @@ h1 > .tldrvi-tr, h2 > .tldrvi-tr, h3 > .tldrvi-tr { font-size: 0.8em !important;
   function updateBadge() {
     if (!state.active) return;
     const b = ensureBadge();
-    const label = state.direction === "en2vi" ? "Anh → Việt" : state.direction === "vi2en" ? "Việt → Anh" : "Anh ⇄ Việt";
+    const label = state.direction === "en2vi" ? "→ Tiếng Việt" : state.direction === "vi2en" ? "→ English" : "Anh ⇄ Việt";
     b.querySelector(".tldrvi-badge-text").textContent =
       `Song ngữ ${label} · ${state.done}/${state.total}` + (state.failed ? ` · lỗi ${state.failed}` : "");
     b.classList.toggle("is-busy", state.inflight > 0 || state.queue.size > 0);
@@ -565,11 +566,11 @@ h1 > .tldrvi-tr, h2 > .tldrvi-tr, h3 > .tldrvi-tr { font-size: 0.8em !important;
     text = (text || String(getSelection() || "")).trim().slice(0, MAX_LEN);
     if (!text) return;
     document.querySelector(".tldrvi-pop")?.remove();
-    if (target !== "vi" && target !== "en") target = targetFor(text);
+    if (target !== "vi" && target !== "en") target = targetForManual(text, state.direction);
     const pop = document.createElement("div");
     pop.className = "tldrvi-pop";
     if (state.theme) pop.dataset.theme = state.theme;
-    pop.innerHTML = `<div class="tldrvi-pop-head"><span>${target === "vi" ? "Anh → Việt" : "Việt → Anh"}</span><span class="tldrvi-pop-actions"><button type="button" data-a="copy">Sao chép</button><button type="button" data-a="close" aria-label="Đóng">✕</button></span></div><div class="tldrvi-pop-body">Đang dịch…</div>`;
+    pop.innerHTML = `<div class="tldrvi-pop-head"><span>${target === "vi" ? "→ Tiếng Việt" : "→ English"}</span><span class="tldrvi-pop-actions"><button type="button" data-a="copy">Sao chép</button><button type="button" data-a="close" aria-label="Đóng">✕</button></span></div><div class="tldrvi-pop-body">Đang dịch…</div>`;
     const a = popupAnchor();
     const anchor = { x: a.x + window.scrollX, y: a.y + window.scrollY };
     document.documentElement.appendChild(pop);

@@ -5,7 +5,7 @@ import { chatWithPage, getCachedChat, setCachedChat, clearCachedChat, looksLikeM
 import { createChatSession } from "../lib/chat-session.js";
 import { renderSummaryHTML, summaryToPlainText, getCachedSummary } from "../lib/summary-view.js";
 import { streamSummary, frameThrottle } from "../lib/summary-client.js";
-import { targetFor } from "../lib/translate.js";
+import { targetForManual } from "../lib/translate.js";
 import { SHORTCUT_LABELS, getShortcuts, shortcutNodes, openShortcutsPage } from "../lib/shortcuts.js";
 import { LIMITS, MAX_EXAMPLES, effortOf, addExample } from "../lib/personal.js";
 
@@ -268,26 +268,57 @@ $("btnBilingual").addEventListener("click", () => {
   setBilingual(!on);
 });
 
-for (const id of ["translateDirection", "translateEngine"]) {
-  $(id).value = settings[id];
-  $(id).addEventListener("change", async () => {
-    settings = await saveSettings({ [id]: $(id).value });
-    if (id === "translateEngine" && settings.translateEngine === "llm" && !hasLLMKey(settings)) {
-      $("biliState").textContent = "Cần nhập API key ở tab Cài đặt để dịch bằng AI";
-    }
-    // đang bật thì áp dụng lại với cài đặt mới
-    if ($("btnBilingual").getAttribute("aria-checked") === "true") {
-      await setBilingual(false);
-      await setBilingual(true);
-    }
-  });
+// đang bật dịch thì áp dụng lại với cài đặt mới (xoá bản cũ, dịch lại)
+async function reapplyBilingual() {
+  if ($("btnBilingual").getAttribute("aria-checked") === "true") {
+    await setBilingual(false);
+    await setBilingual(true);
+  }
 }
+
+$("translateEngine").value = settings.translateEngine;
+$("translateEngine").addEventListener("change", async () => {
+  settings = await saveSettings({ translateEngine: $("translateEngine").value });
+  if (settings.translateEngine === "llm" && !hasLLMKey(settings)) {
+    $("biliState").textContent = "Cần nhập API key ở tab Cài đặt để dịch bằng AI";
+  }
+  await reapplyBilingual();
+});
+
+// Ngôn ngữ đích: Tự động | Tiếng Việt | English (giá trị lưu vẫn là auto | en2vi | vi2en)
+const dirButtons = [...document.querySelectorAll("#translateDirection button")];
+function renderDirection() {
+  for (const b of dirButtons) {
+    const on = b.dataset.value === settings.translateDirection;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  updateQtDir();
+}
+async function chooseDirection(value) {
+  if (value === settings.translateDirection) return;
+  settings = await saveSettings({ translateDirection: value });
+  renderDirection();
+  await reapplyBilingual();
+}
+dirButtons.forEach((b, i) => {
+  b.addEventListener("click", () => chooseDirection(b.dataset.value));
+  b.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = dirButtons[(i + step + dirButtons.length) % dirButtons.length];
+    next.focus();
+    chooseDirection(next.dataset.value);
+  });
+});
 
 // dịch nhanh
 function updateQtDir() {
   const t = $("qtInput").value.trim();
-  $("qtDir").textContent = t ? (targetFor(t, settings.translateDirection) === "vi" ? "→ Tiếng Việt" : "→ English") : "";
+  $("qtDir").textContent = t ? (targetForManual(t, settings.translateDirection) === "vi" ? "→ Tiếng Việt" : "→ English") : "";
 }
+renderDirection();
 $("qtInput").addEventListener("input", updateQtDir);
 $("qtInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("btnQuickTranslate").click();
@@ -295,7 +326,7 @@ $("qtInput").addEventListener("keydown", (e) => {
 $("btnQuickTranslate").addEventListener("click", async () => {
   const text = $("qtInput").value.trim();
   if (!text) return;
-  const target = targetFor(text, settings.translateDirection);
+  const target = targetForManual(text, settings.translateDirection);
   $("btnQuickTranslate").disabled = true;
   $("qtOutput").hidden = false;
   $("qtOutput").textContent = "Đang dịch…";
