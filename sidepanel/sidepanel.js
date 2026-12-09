@@ -453,8 +453,8 @@ function renderChatEmpty() {
     return b;
   });
 
-  // thẻ "Viết phản hồi" luôn hiện (email, ticket Freshdesk, tin nhắn…); chỉ điền sẵn ô nhập để người dùng thêm
-  // phong cách trả lời rồi tự bấm Gửi. Trang giống thư/helpdesk (looksLikeMail) thì xếp đầu hàng, còn lại xếp cuối.
+  // thẻ "Viết phản hồi" luôn hiện (email, ticket Freshdesk, tin nhắn…); chỉ điền sẵn ô nhập để người dùng gõ ý cần trả lời
+  // rồi tự bấm Gửi (không nhớ nội dung lần trước). Trang giống thư/helpdesk (looksLikeMail) thì xếp đầu hàng, còn lại xếp cuối.
   let presets = null;
   const reply = document.createElement("button");
   reply.className = "chip";
@@ -462,11 +462,11 @@ function renderChatEmpty() {
   reply.title = "Soạn thư/ticket/tin nhắn phản hồi – bôi đen tin cần trả lời để chọn đúng tin";
   reply.addEventListener("click", () => {
     const input = $("chatInput");
-    const q = REPLY_PROMPT + (settings.replyStyle || ""); // nhớ phong cách lần trước
+    const q = REPLY_PROMPT;
     input.value = q;
     input.focus();
-    input.setSelectionRange(q.length, q.length); // con trỏ ở cuối: gõ tiếp phong cách trả lời
-    p.textContent = "Bôi đen tin cần trả lời (nếu cần), thêm phong cách rồi bấm Gửi:";
+    input.setSelectionRange(q.length, q.length); // con trỏ ở cuối: gõ tiếp ý cần trả lời
+    p.textContent = "Bôi đen tin cần trả lời (nếu cần), gõ ý cần nói rồi bấm Gửi:";
     if (presets) return;
     presets = document.createElement("div");
     presets.className = "chips presets";

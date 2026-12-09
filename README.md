@@ -107,9 +107,9 @@ Ngôn ngữ tóm tắt: **Song ngữ Anh–Việt** (mặc định) · Tiếng V
 ### Hỏi đáp về trang
 
 - Tab **Hỏi đáp** trong Side Panel: hỏi thêm bất cứ điều gì về trang đang xem — AI đọc trực tiếp nội dung trang (tối đa 20.000 ký tự đầu) cùng bản tóm tắt bạn vừa đọc, nên trả lời được cả chi tiết không có trong bản tóm tắt. Nút **Hỏi thêm** dưới kết quả tóm tắt nhảy thẳng sang tab này.
-- Bấm một **thẻ gợi ý** trong tab Hỏi đáp là **gửi ngay** câu đó (không cần bấm Gửi); nội dung bạn đang gõ dở trong ô nhập được giữ nguyên. Riêng thẻ **✉️ Viết phản hồi** chỉ điền sẵn câu vào ô nhập (con trỏ ở cuối) để bạn thêm **phong cách trả lời** rồi tự bấm Gửi.
+- Bấm một **thẻ gợi ý** trong tab Hỏi đáp là **gửi ngay** câu đó (không cần bấm Gửi); nội dung bạn đang gõ dở trong ô nhập được giữ nguyên. Riêng thẻ **✉️ Viết phản hồi** chỉ điền sẵn câu vào ô nhập (con trỏ ở cuối) để bạn gõ **nội dung cần trả lời** (ý cần nói, dữ kiện như số ngày/giá…) rồi tự bấm Gửi.
 - Thẻ **✉️ Viết phản hồi** **luôn hiện** trong tab Hỏi đáp, không phụ thuộc loại trang: Gmail, Outlook, ticket Freshdesk / Zendesk / Help Scout…, hay bất kỳ trang có tin nhắn cần trả lời. Trang giống thư/helpdesk (nhận biết qua tên miền, đường dẫn và tiêu đề tab, không đọc nội dung trang) thì thẻ xếp đầu hàng, còn lại xếp cuối.
-- Chọn **phong cách** nhanh bằng các nút dưới thẻ: *Lịch sự · Ngắn gọn · Xin lỗi & giải thích · Từ chối khéo · Hỗ trợ khách hàng* (bấm nhiều nút để kết hợp), hoặc gõ tự do. Phong cách bạn dùng lần trước được điền sẵn cho lần sau.
+- Chọn **phong cách** nhanh bằng các nút dưới thẻ: *Lịch sự · Ngắn gọn · Xin lỗi & giải thích · Từ chối khéo · Hỗ trợ khách hàng* (bấm nhiều nút để kết hợp), hoặc gõ tự do. Nội dung bạn gõ lần trước không được điền sẵn cho lần sau.
 - **Bôi đen tin cần trả lời** (cả khi tin nằm trong iframe, như nội dung ticket) rồi bấm Gửi: AI trả lời đúng đoạn đó; thanh ngữ cảnh ghi "kèm đoạn bôi đen". Đoạn bôi đen (từ 20 ký tự) được giữ cho cả hội thoại cho tới khi bạn bôi đoạn khác hoặc bấm 🗑. Không bôi đen thì AI trả lời email đang mở trên màn hình; với chuỗi thư/ticket thì trả lời tin **mới nhất của người gửi/khách** (bỏ qua ghi chú nội bộ và các lần trả lời trước của bạn). Bản nháp viết **theo ngôn ngữ của tin cần trả lời** (trừ khi bạn yêu cầu khác), có dòng Tiêu đề, dùng `[chỗ trống]` cho ngày, giá, cam kết hay tên người gửi không có trong tin — AI không tự bịa thông tin. Nếu trang không có tin nào để trả lời, AI nói rõ và nhờ bạn bôi đen tin cần trả lời.
 - Nếu không đọc được nội dung trang, tab báo lỗi và **không gửi** câu hỏi (không để AI trả lời như thể chưa thấy trang); bấm ⟳ để đọc lại.
 - Trả lời hiện dần từng chữ; `Shift+Enter` xuống dòng; nút **Dừng** cắt giữa lúc trả lời nhưng giữ lại phần đã viết; mỗi câu trả lời có nút **Sao chép**.
@@ -198,6 +198,11 @@ Extension **không có máy chủ riêng**, không có analytics, không thu th�
 - Tóm tắt đoạn bôi đen chỉ đọc vùng chọn ở trang chính (không đọc vùng chọn trong iframe hay trong ô nhập liệu).
 
 ## Thay đổi
+
+### v1.3.12
+- **Viết email phản hồi đúng ý bạn hơn:** thẻ **✉️ Viết phản hồi** giờ là "**Nội dung cần trả lời:**" – gõ ý cần nói (vd. "báo họ hoàn tiền trong 3 ngày"), AI dùng đúng dữ kiện bạn đưa thay vì đổi thành `[ngày]`. Yêu cầu của lượt này luôn thắng quy tắc email, mẫu email và mặc định ngắn gọn đã lưu.
+- Bản nháp viết theo ngôn ngữ của email, trừ khi bạn nói rõ ngôn ngữ khác ("viết bằng tiếng Anh/Hàn…").
+- Không còn nhớ và điền sẵn nội dung của lần trước vào thẻ ✉️ (tránh rò ý của email này sang email khác). Quy tắc email và mẫu email chỉ dùng khi đang soạn phản hồi; câu hỏi thường không bị ảnh hưởng.
 
 ### v1.3.11
 - **Chọn ngôn ngữ đích khi dịch trang:** tab **Dịch** có thanh **Tự động | Tiếng Việt | English** thay cho ô "Chiều dịch". Chọn **English** giờ dịch được cả trang tiếng Hàn, Nhật, Pháp… sang English (trước đây chỉ dịch được phần tiếng Việt); chọn **Tiếng Việt** dịch mọi ngôn ngữ khác sang Việt.
