@@ -81,7 +81,7 @@ Translation with Google needs no key: it works right after installation.
 | Summarize in the Side Panel | Right-click → *Tóm tắt trang này* (*Summarize this page*), or **Tóm tắt trang này** in the panel |
 | Summarize highlighted text | Highlight more than 100 characters → click the **Tóm tắt đoạn này** button next to the selection (or right-click → *Tóm tắt đoạn đã chọn*, *Summarize selection*) |
 | Translate highlighted text | The **Dịch đoạn này** button sits in the same place (English ⇄ Vietnamese popup with a Copy button); for shorter text, right-click → *Dịch đoạn đã chọn* (*Translate selection*) |
-| Ask more about the page | **Hỏi đáp** tab → type a question (`Enter` to send); or click **Hỏi thêm** (*Ask more*) under the summary. The ✉️ **Viết phản hồi** (*Write a reply*) chip is always available (emails, Freshdesk/Zendesk tickets, messages…) |
+| Ask more about the page | **Hỏi đáp** tab → type what you want to ask or have done (`Enter` to send); or click **Hỏi thêm** (*Ask more*) under the summary. Mail/helpdesk pages also get a ✉️ **Viết phản hồi** (*Write a reply*) chip |
 | Turn bilingual mode on/off | **Dịch** tab → toggle, or `Alt+T`, or right-click → *Dịch song ngữ trang này* (*Translate this page bilingually*); turn it off with the **Tắt** button on the badge at the bottom right |
 | Translate a selection | Highlight → right-click → *Dịch đoạn đã chọn* (floating popup with a Copy button) |
 | Quick translate | **Dịch** tab → paste text → **Dịch** (`Ctrl+Enter`) |
@@ -108,17 +108,18 @@ Summary language: **Song ngữ Anh–Việt** (*Bilingual English–Vietnamese*,
 
 ### Chat about the page
 
-- The **Hỏi đáp** tab in the Side Panel: ask anything about the current page. The AI reads the page content directly (up to the first 20,000 characters) together with the summary you just read, so it can answer details that are not in the summary. The **Hỏi thêm** button under the summary jumps straight to this tab.
-- Clicking a **suggestion chip** in the Hỏi đáp tab **sends** that question **immediately** (no need to click Send); whatever you were typing in the input box is kept. The **✉️ Viết phản hồi** chip is the exception: it only fills the input box (cursor at the end) so you can type **what to reply** (the points and facts such as days or prices) and then click Send yourself.
-- The **✉️ Viết phản hồi** chip is **always shown** in the Hỏi đáp tab, whatever the page: Gmail, Outlook, Freshdesk / Zendesk / Help Scout tickets…, or any page with a message to answer. On pages that look like mail or a helpdesk (detected from the domain, path and tab title, without reading the page content) the chip comes first; otherwise it comes last.
-- Pick a **style** quickly with the buttons under the chip: *Lịch sự* (*Polite*) · *Ngắn gọn* (*Brief*) · *Xin lỗi & giải thích* (*Apologize & explain*) · *Từ chối khéo* (*Decline politely*) · *Hỗ trợ khách hàng* (*Customer support*) (click several to combine), or type your own. What you typed last time is not pre-filled next time.
-- **Highlight the message to answer** (even inside an iframe, like a ticket body) and click Send: the AI answers exactly that text, and the context bar says "kèm đoạn bôi đen" (*with highlighted text*). The highlighted text (20 characters or more) is kept for the whole conversation until you highlight something else or click 🗑. Without a selection, the AI answers the email open on screen; for an email thread or ticket it answers the **latest message from the sender/customer** (skipping internal notes and your earlier replies). The draft is written **in the language of the message being answered** (unless you ask otherwise), has a Subject line, and uses `[placeholders]` for dates, prices, commitments or the sender's name that are not in the message: the AI never makes up information. If the page has no message to answer, the AI says so and asks you to highlight the message.
-- If the page content cannot be read, the tab shows an error and **does not send** the question (so the AI doesn't answer as if it had never seen the page); click ⟳ to read it again.
+- The **Hỏi đáp** tab in the Side Panel is a chat session with the AI: **your message is the instruction the AI follows**, and the current page is only an **attachment** (the paperclip at the top of the tab) it refers to. The **Hỏi thêm** button under the summary jumps straight to this tab.
+- **The AI reads the page again every time you send**: all the visible text (including comments, sidebars and iframe content) plus the summary you just read.
+- **Long pages:** each request carries up to 100,000 characters. For longer pages the AI gets the beginning, the end and the passages that share words with your question; the attachment bar tells you something was left out. To ask about a specific passage, highlight it and send. Passages are picked by shared words, so a Vietnamese question about an English page only matches names and numbers.
+- **Highlight** text (20 characters or more, up to 8,000, also inside iframes) and send: it goes with **that message** and appears as a quote above your question. Text identical to the most recently attached passage is not attached again.
+- Clicking a **suggestion chip** **sends** that question **immediately**; whatever you were typing in the input box is kept.
+- **Replying to emails/tickets:** just ask (e.g. "reply to this email, tell them the refund takes 3 days"). Pages that look like mail or a helpdesk (Gmail, Outlook, Freshdesk, Zendesk…, detected from the domain, path and tab title) also get a **✉️ Viết phản hồi** chip that fills in an opening sentence so you can type what to reply. The draft is written **in the language of the message being answered** (unless you ask otherwise) and uses `[placeholders]` for missing facts. These drafting instructions apply only to the message that asks for a reply: later questions are answered normally.
+- The AI answers in the language of your message; when revising a draft it keeps that draft's language and format.
+- If the page cannot be read and there is no highlighted text, the tab shows an error and **does not send** the question (so the AI doesn't answer as if it had never seen the page).
 - Answers appear word by word; `Shift+Enter` adds a new line; the **Dừng** (*Stop*) button stops the answer but keeps what was already written; each answer has a **Sao chép** button.
 - **Switching tabs doesn't stop an answer:** if you ask for an email in one tab and then move to another tab (e.g. to read another email), the AI keeps writing for the first tab; come back and the email is finished (or still appearing). Each tab has its own conversation, so you can keep asking in the new tab meanwhile. An answer stops only when you close the Side Panel or click **Dừng**.
-- Multi-turn conversations keep their context and are stored temporarily **per page** in session storage (cleared when the browser closes): closing and reopening the Side Panel on the same page continues the conversation. The ⟳ button re-reads the page, the 🗑 button clears the conversation immediately.
-- The AI answers in the language of your question.
-- Each answer has a **Lưu làm mẫu** (*Save as example*) button: it saves an email you like (up to 3 examples) so the AI matches that style the next time it drafts a reply. View and delete examples in **Cài đặt** → **Cá nhân hoá AI** (*Personalize AI*).
+- Conversations are stored temporarily **per page** in session storage (cleared when the browser closes): closing and reopening the Side Panel on the same page continues them. The AI gets the last 20 turns. The 🗑 button clears the conversation immediately.
+- After you have asked for a reply, answers get a **Lưu làm mẫu** (*Save as example*) button: it saves an email you like (up to 3 examples) so the AI matches that style next time. View and delete examples in **Cài đặt** → **Cá nhân hoá AI** (*Personalize AI*).
 
 ### Floating summary button
 
@@ -151,7 +152,7 @@ The fields save automatically as you type, up to 2,000 characters each. Everythi
 | OpenAI | `gpt-6-luna` | OpenAI's cheapest current model |
 | Anthropic | `claude-haiku-5-5` | Called directly from the browser (`anthropic-dangerous-direct-browser-access` header) |
 | Google Gemini | `gemini-3.6-flash` | Free tier available on AI Studio |
-| OpenAI-compatible | `llama3.1` @ `http://localhost:11434/v1` | Ollama / LM Studio… Ollama needs the environment variable `OLLAMA_ORIGINS=chrome-extension://*` |
+| OpenAI-compatible | `llama3.1` @ `http://localhost:11434/v1` | Ollama / LM Studio… Ollama needs the environment variable `OLLAMA_ORIGINS=chrome-extension://*`; for chat to take long pages, also raise `OLLAMA_CONTEXT_LENGTH` (only 4k tokens by default on GPUs under 24 GB) |
 
 Model names can be edited freely in Settings. The translation engine can be switched to **AI** (better quality for specialized text, uses tokens).
 
@@ -172,13 +173,13 @@ The extension has **no server of its own**, no analytics, and collects no data. 
 | Summarize in **Bilingual** mode (default) | Additionally: the Vietnamese summary (not the whole page) to translate it into English | `translate.googleapis.com` (Google Translate). If Google fails, it is sent to the AI provider |
 | Summarize when the AI answers in the wrong language (e.g. a Chinese page → a Chinese summary) | Additionally: that summary, to translate it into the chosen language | **Bilingual** mode: Google Translate, or the AI provider if that fails. *Tiếng Việt* / *English* mode: the AI provider only |
 | Turn on page translation, translate a selection, quick translate | The text of the paragraphs to translate | The selected translation engine: Google (default) or the AI provider |
-| Chat about the page (**Hỏi đáp** tab) | Your question + the page's title, URL and text (up to 20,000 characters) + the text you have highlighted (if any, up to 8,000 characters) + the summary you are viewing (if any) + the previous turns | The AI provider you chose |
+| Chat about the page (**Hỏi đáp** tab) | Your question + the page's title, URL and visible text including iframes (up to 100,000 characters) + the text you highlighted with a message (up to 8,000 characters each) + the summary you are viewing (if any) + the previous turns | The AI provider you chose |
 | Summarize or chat after filling in **Cá nhân hoá AI** | Additionally: the general instructions (summaries and Q&A); the email rules and memory (Q&A); the saved email examples (when asking for a reply) | The AI provider you chose |
 | Test the connection | A short test sentence | The AI provider |
 | Load free models / leave the Model field empty | None of your data (only reads the public model list) | `openrouter.ai` |
 
 - **Simply opening a page sends nothing.** The floating button only builds its UI. Page content is read only when you click yourself, and the web page's scripts cannot "click" for you (the extension ignores all synthetic events).
-- **Summaries** and **Hỏi đáp conversations** (including the page text read for that tab) are stored only temporarily in session storage (`chrome.storage.session`) and are cleared when the browser closes; clear a conversation with the 🗑 button in the Hỏi đáp tab.
+- **Summaries** and **Hỏi đáp conversations** (including passages you highlighted; the page text is not saved) are stored only temporarily in session storage (`chrome.storage.session`) and are cleared when the browser closes; clear a conversation with the 🗑 button in the Hỏi đáp tab.
 - **Free models:** data sent is subject to each provider's policy. Some free models on OpenRouter may be logged or used for training by their provider; check the privacy settings in your OpenRouter account.
 - **For sensitive content** (emails, internal documents), use one of these options:
   - use a paid key from a provider that commits to not storing data;
@@ -200,6 +201,14 @@ The extension has **no server of its own**, no analytics, and collects no data. 
 - Summarizing highlighted text reads only the selection in the main page (not selections inside iframes or input fields).
 
 ## Changelog
+
+### v1.3.13
+- **Chat does what your message asks:** your message is the instruction and the page is only an attachment. Asking for an email once no longer turns later questions into email drafting.
+- **Long pages** (up to 100,000 characters per request) no longer lose their end; longer ones send the relevant passages and tell you.
+- The page is read again on every send (including iframes and comments); the ⟳ button is gone.
+- Highlighted text goes with its own message and is shown as a quote.
+- New chat layout: full-width answers and the composer at the bottom; the ✉️ chip only appears on mail/helpdesk pages, and the style buttons are gone.
+- Automatic free-model selection prefers models that can take long pages.
 
 ### v1.3.12
 - **Reply emails that follow what you asked:** the **✉️ Viết phản hồi** chip now ends with "**Nội dung cần trả lời:**" (*what to reply*) – type the points you want to make (e.g. "tell them the refund comes in 3 days") and the AI uses your facts as written instead of turning them into `[date]` placeholders. Your request for the current turn always beats the saved email rules, saved examples and the default brevity.

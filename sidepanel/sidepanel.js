@@ -1,7 +1,7 @@
 import { getSettings, saveSettings, hasLLMKey } from "../lib/settings.js";
 import { callLLM, listOpenRouterFreeModels, resolveModel } from "../lib/llm.js";
-import { canAccess, extractPage, getSelectionText } from "../lib/extract.js";
-import { chatWithPage, getCachedChat, setCachedChat, clearCachedChat, looksLikeMail, REPLY_PROMPT, REPLY_STYLES } from "../lib/chat.js";
+import { canAccess, readChatPage, getSelectionText } from "../lib/extract.js";
+import { chatWithPage, getCachedChat, setCachedChat, clearCachedChat, looksLikeMail, isReplyRequest, REPLY_PROMPT, PAGE_BUDGET } from "../lib/chat.js";
 import { createChatSession } from "../lib/chat-session.js";
 import { renderSummaryHTML, summaryToPlainText, getCachedSummary } from "../lib/summary-view.js";
 import { streamSummary, frameThrottle } from "../lib/summary-client.js";
@@ -349,7 +349,7 @@ $("btnCopyQt").addEventListener("click", (e) => copy($("qtOutput").textContent, 
 // Máy trạng thái (hội thoại theo url, lượt chạy nền, đọc trang, đoạn bôi đen, lưu session) nằm ở lib/chat-session.js;
 // phần dưới chỉ vẽ theo sự kiện của nó. Sang tab khác KHÔNG dừng lượt đang trả lời: nó chạy tiếp và tự lưu vào trang cũ.
 const chat = createChatSession({
-  chatWithPage, extractPage, getSelectionText, canAccess,
+  chatWithPage, extractPage: readChatPage, getSelectionText, canAccess,
   store: { get: getCachedChat, set: setCachedChat, clear: clearCachedChat },
   getSettings: () => settings,
   saveSettings: async (patch) => { settings = await saveSettings(patch); },
@@ -396,11 +396,14 @@ function renderChatHTML(text) {
   return out.join("") || "<p></p>";
 }
 
-function appendChatMsg(role, content) {
+// `selection`: đoạn bôi đen đi kèm tin nhắn, hiện thành trích dẫn phía trên câu hỏi
+function appendChatMsg(role, content, selection) {
   const div = document.createElement("div");
   div.className = "chat-msg " + role;
-  if (role === "user") div.textContent = content;
-  else {
+  if (role === "user") {
+    if (selection) div.append(Object.assign(document.createElement("div"), { className: "msg-quote", textContent: selection }));
+    div.append(Object.assign(document.createElement("div"), { className: "msg-text", textContent: content }));
+  } else {
     const md = document.createElement("div");
     md.className = "md";
     md.innerHTML = renderChatHTML(content || "");
@@ -416,7 +419,9 @@ function chatMsgCopy(div) {
   btn.className = "msg-copy";
   btn.textContent = "Sao chép";
   btn.addEventListener("click", () => copy(div.dataset.plain || "", btn));
-  // lưu câu trả lời ưng ý làm mẫu văn phong cho lần viết email sau (Cài đặt → Cá nhân hoá AI)
+  div.append(btn);
+  // lưu câu trả lời ưng ý làm mẫu văn phong cho lần viết email sau (Cài đặt → Cá nhân hoá AI); chỉ khi đã nhờ viết phản hồi
+  if (!chat.ctx.turns.some((t) => t.role === "user" && isReplyRequest(t.content))) return;
   const save = document.createElement("button");
   save.className = "msg-save";
   save.textContent = "Lưu làm mẫu";
@@ -426,7 +431,7 @@ function chatMsgCopy(div) {
     renderExamples();
     save.textContent = "Đã lưu mẫu ✓";
   });
-  div.append(btn, save);
+  div.append(save);
 }
 
 // chỉ tự cuộn xuống khi người dùng đang ở gần cuối (không giành quyền cuộn khi đang đọc lại)
@@ -438,7 +443,7 @@ function renderChatEmpty() {
   const box = document.createElement("div");
   box.className = "chat-empty";
   const p = document.createElement("p");
-  p.textContent = "Hỏi thêm về trang này – ví dụ:";
+  p.textContent = "Bạn muốn hỏi hay nhờ AI làm gì với trang này?";
   const chips = document.createElement("div");
   chips.className = "chips";
   // [nhãn, câu hỏi]: thẻ thường gửi ngay
@@ -453,40 +458,21 @@ function renderChatEmpty() {
     return b;
   });
 
-  // thẻ "Viết phản hồi" luôn hiện (email, ticket Freshdesk, tin nhắn…); chỉ điền sẵn ô nhập để người dùng gõ ý cần trả lời
-  // rồi tự bấm Gửi (không nhớ nội dung lần trước). Trang giống thư/helpdesk (looksLikeMail) thì xếp đầu hàng, còn lại xếp cuối.
-  let presets = null;
-  const reply = document.createElement("button");
-  reply.className = "chip";
-  reply.textContent = "✉️ Viết phản hồi";
-  reply.title = "Soạn thư/ticket/tin nhắn phản hồi – bôi đen tin cần trả lời để chọn đúng tin";
-  reply.addEventListener("click", () => {
-    const input = $("chatInput");
-    const q = REPLY_PROMPT;
-    input.value = q;
-    input.focus();
-    input.setSelectionRange(q.length, q.length); // con trỏ ở cuối: gõ tiếp ý cần trả lời
-    p.textContent = "Bôi đen tin cần trả lời (nếu cần), gõ ý cần nói rồi bấm Gửi:";
-    if (presets) return;
-    presets = document.createElement("div");
-    presets.className = "chips presets";
-    for (const [label, text] of REPLY_STYLES) {
-      const s = document.createElement("button");
-      s.className = "chip";
-      s.textContent = label;
-      s.addEventListener("click", () => {
-        let v = input.value.startsWith(REPLY_PROMPT) ? input.value : REPLY_PROMPT; // chưa bấm thẻ ✉️ / đã sửa câu → bắt đầu lại
-        if (!v.includes(text)) v = v.trimEnd().endsWith(":") ? v.trimEnd() + " " + text : v.replace(/[\s,]+$/, "") + ", " + text;
-        input.value = v;
-        input.focus();
-        input.setSelectionRange(input.value.length, input.value.length);
-      });
-      presets.append(s);
-    }
-    box.append(presets);
-  });
-  if (looksLikeMail(currentTab)) ideas.unshift(reply);
-  else ideas.push(reply);
+  // thẻ "Viết phản hồi" chỉ hiện ở trang thư/helpdesk; chỉ điền sẵn ô nhập để người dùng gõ ý cần trả lời rồi tự bấm Gửi
+  if (looksLikeMail(currentTab)) {
+    const reply = document.createElement("button");
+    reply.className = "chip";
+    reply.textContent = "✉️ Viết phản hồi";
+    reply.title = "Soạn thư/ticket/tin nhắn phản hồi – bôi đen tin cần trả lời để chọn đúng tin";
+    reply.addEventListener("click", () => {
+      const input = $("chatInput");
+      input.value = REPLY_PROMPT;
+      input.focus();
+      input.setSelectionRange(REPLY_PROMPT.length, REPLY_PROMPT.length); // con trỏ ở cuối: gõ tiếp ý cần trả lời
+      p.textContent = "Gõ ý cần trả lời rồi bấm Gửi. Trang có nhiều tin thì bôi đen tin cần trả lời.";
+    });
+    ideas.unshift(reply);
+  }
 
   chips.append(...ideas);
   box.append(p, chips);
@@ -502,7 +488,7 @@ function renderChatLog() {
     return;
   }
   for (const t of ctx.turns) {
-    const div = appendChatMsg(t.role, t.content);
+    const div = appendChatMsg(t.role, t.content, t.selection);
     if (t.role === "assistant") chatMsgCopy(div);
   }
   if (ctx.job) attachJobView(ctx.job); // lượt đang chạy (vd. vừa quay lại tab này)
@@ -516,7 +502,7 @@ const jobViews = new WeakMap();
 function attachJobView(job) {
   if (!job.question) return; // còn đang đọc trang: chưa có gì để vẽ
   $("chatLog").querySelector(".chat-empty")?.remove();
-  const user = appendChatMsg("user", job.question);
+  const user = appendChatMsg("user", job.question, job.selection);
   const bubble = appendChatMsg("assistant", "");
   bubble.classList.add("streaming");
   const md = bubble.querySelector(".md");
@@ -555,10 +541,14 @@ function updateChatCtxBar() {
   const ctx = chat.ctx;
   $("chatCtxTitle").textContent = t?.title || t?.url || "—";
   const note = $("chatCtxNote");
-  if (!t || !canAccess(t)) note.textContent = "không đọc được nội dung trang này";
-  else if (ctx.page) note.textContent = "đã đọc nội dung trang";
-  else note.textContent = "sẽ đọc trang khi bạn hỏi";
-  if (t && canAccess(t) && ctx.selection) note.textContent += ` · kèm đoạn bôi đen (${ctx.selection.length.toLocaleString("vi-VN")} ký tự)`;
+  const readable = Boolean(t && canAccess(t));
+  const long = readable && ctx.page?.text.length > PAGE_BUDGET;
+  note.classList.toggle("warn", Boolean(long));
+  const n = (v) => v.toLocaleString("vi-VN");
+  if (!readable) note.textContent = "không đọc được nội dung trang này";
+  else if (long) note.textContent = `Trang dài ${n(ctx.page.text.length)} ký tự: AI chỉ nhận ${n(PAGE_BUDGET)}, phần ít liên quan đã được lược bớt. Muốn hỏi đúng đoạn nào, hãy bôi đen đoạn đó rồi gửi.`;
+  else if (ctx.page) note.textContent = "đã đính kèm nội dung trang";
+  else note.textContent = "sẽ đính kèm nội dung trang khi bạn gửi";
 }
 
 function setChatBusy(busy) {
@@ -576,8 +566,7 @@ function sendChat(override) {
 
 const CHAT_ERRORS = {
   "no-key": "Chưa có API key. Vào tab Cài đặt để nhập key OpenRouter (miễn phí) hoặc OpenAI / Claude / Gemini.",
-  "no-access": "Không đọc được nội dung trang này (trang hệ thống của Chrome, Chrome Web Store hoặc file PDF).",
-  "page-read": "Không đọc được nội dung trang – bấm ⟳ để thử lại."
+  "page-read": "Không đọc được nội dung trang. Hãy đợi trang tải xong hoặc tải lại trang, rồi gửi lại."
 };
 
 const here = (ctx) => ctx === chat.ctx; // sự kiện của hội thoại ở tab khác không vẽ lên màn hình
@@ -627,7 +616,6 @@ $("chatInput").addEventListener("keydown", (e) => {
   }
 });
 $("btnChatSend").addEventListener("click", () => (chat.isBusy() ? chat.stop() : sendChat()));
-$("btnChatRefresh").addEventListener("click", () => chat.refreshPage());
 $("btnChatClear").addEventListener("click", () => chat.clear());
 $("btnAskMore").addEventListener("click", () => {
   showTab("chat");

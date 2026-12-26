@@ -79,7 +79,7 @@ Dịch bằng Google không cần key – dùng được ngay sau khi cài.
 | Tóm tắt trong Side Panel | Chuột phải → *Tóm tắt trang này*, hoặc **Tóm tắt trang này** trong panel |
 | Tóm tắt đoạn bôi đen | Kéo chuột bôi đen đoạn > 100 ký tự → bấm nút **Tóm tắt đoạn này** hiện ngay cạnh vùng chọn (hoặc chuột phải → *Tóm tắt đoạn đã chọn*) |
 | Dịch đoạn bôi đen | Cùng chỗ đó có nút **Dịch đoạn này** (popup dịch Anh ⇄ Việt, có nút Sao chép); đoạn ngắn hơn thì chuột phải → *Dịch đoạn đã chọn* |
-| Hỏi thêm về trang | Tab **Hỏi đáp** → nhập câu hỏi (`Enter` để gửi); hoặc bấm **Hỏi thêm** dưới bản tóm tắt. Thẻ ✉️ **Viết phản hồi** luôn có (email, ticket Freshdesk/Zendesk, tin nhắn…) |
+| Hỏi thêm về trang | Tab **Hỏi đáp** → nhắn điều bạn muốn hỏi hoặc nhờ (`Enter` để gửi); hoặc bấm **Hỏi thêm** dưới bản tóm tắt. Trang thư/helpdesk có thêm thẻ ✉️ **Viết phản hồi** |
 | Bật/tắt song ngữ | Tab **Dịch** → công tắc, hoặc `Alt+T`, hoặc chuột phải → *Dịch song ngữ trang này*; tắt bằng nút **Tắt** ở badge góc phải dưới |
 | Dịch đoạn chọn | Bôi đen → chuột phải → *Dịch đoạn đã chọn* (popup nổi, có nút Sao chép) |
 | Dịch nhanh | Tab **Dịch** → dán văn bản → **Dịch** (`Ctrl+Enter`) |
@@ -106,17 +106,18 @@ Ngôn ngữ tóm tắt: **Song ngữ Anh–Việt** (mặc định) · Tiếng V
 
 ### Hỏi đáp về trang
 
-- Tab **Hỏi đáp** trong Side Panel: hỏi thêm bất cứ điều gì về trang đang xem — AI đọc trực tiếp nội dung trang (tối đa 20.000 ký tự đầu) cùng bản tóm tắt bạn vừa đọc, nên trả lời được cả chi tiết không có trong bản tóm tắt. Nút **Hỏi thêm** dưới kết quả tóm tắt nhảy thẳng sang tab này.
-- Bấm một **thẻ gợi ý** trong tab Hỏi đáp là **gửi ngay** câu đó (không cần bấm Gửi); nội dung bạn đang gõ dở trong ô nhập được giữ nguyên. Riêng thẻ **✉️ Viết phản hồi** chỉ điền sẵn câu vào ô nhập (con trỏ ở cuối) để bạn gõ **nội dung cần trả lời** (ý cần nói, dữ kiện như số ngày/giá…) rồi tự bấm Gửi.
-- Thẻ **✉️ Viết phản hồi** **luôn hiện** trong tab Hỏi đáp, không phụ thuộc loại trang: Gmail, Outlook, ticket Freshdesk / Zendesk / Help Scout…, hay bất kỳ trang có tin nhắn cần trả lời. Trang giống thư/helpdesk (nhận biết qua tên miền, đường dẫn và tiêu đề tab, không đọc nội dung trang) thì thẻ xếp đầu hàng, còn lại xếp cuối.
-- Chọn **phong cách** nhanh bằng các nút dưới thẻ: *Lịch sự · Ngắn gọn · Xin lỗi & giải thích · Từ chối khéo · Hỗ trợ khách hàng* (bấm nhiều nút để kết hợp), hoặc gõ tự do. Nội dung bạn gõ lần trước không được điền sẵn cho lần sau.
-- **Bôi đen tin cần trả lời** (cả khi tin nằm trong iframe, như nội dung ticket) rồi bấm Gửi: AI trả lời đúng đoạn đó; thanh ngữ cảnh ghi "kèm đoạn bôi đen". Đoạn bôi đen (từ 20 ký tự) được giữ cho cả hội thoại cho tới khi bạn bôi đoạn khác hoặc bấm 🗑. Không bôi đen thì AI trả lời email đang mở trên màn hình; với chuỗi thư/ticket thì trả lời tin **mới nhất của người gửi/khách** (bỏ qua ghi chú nội bộ và các lần trả lời trước của bạn). Bản nháp viết **theo ngôn ngữ của tin cần trả lời** (trừ khi bạn yêu cầu khác), có dòng Tiêu đề, dùng `[chỗ trống]` cho ngày, giá, cam kết hay tên người gửi không có trong tin — AI không tự bịa thông tin. Nếu trang không có tin nào để trả lời, AI nói rõ và nhờ bạn bôi đen tin cần trả lời.
-- Nếu không đọc được nội dung trang, tab báo lỗi và **không gửi** câu hỏi (không để AI trả lời như thể chưa thấy trang); bấm ⟳ để đọc lại.
+- Tab **Hỏi đáp** trong Side Panel là một phiên chat với AI: **câu bạn nhắn là yêu cầu AI phải làm theo**, còn trang đang xem chỉ là **tệp đính kèm** (biểu tượng kẹp giấy ở đầu tab) để AI tham khảo. Nút **Hỏi thêm** dưới kết quả tóm tắt nhảy thẳng sang tab này.
+- **AI đọc lại trang mỗi lần bạn gửi**, lấy toàn bộ chữ đang hiển thị (kể cả bình luận, cột bên và nội dung trong iframe) cùng bản tóm tắt bạn vừa đọc.
+- **Trang dài:** mỗi lần gửi tối đa 100.000 ký tự. Trang dài hơn thì AI nhận phần đầu, phần cuối và các đoạn khớp từ trong câu hỏi; thanh đính kèm báo cho bạn biết có phần bị lược. Muốn hỏi đúng đoạn nào, hãy bôi đen đoạn đó rồi gửi. Việc chọn đoạn dựa trên từ trùng nhau, nên hỏi tiếng Việt về trang tiếng Anh chỉ khớp được tên riêng và con số.
+- **Bôi đen** (từ 20 ký tự, tối đa 8.000, cả trong iframe) rồi gửi: đoạn đó đi kèm **đúng tin nhắn ấy** và hiện thành trích dẫn phía trên câu hỏi. Đoạn trùng với đoạn vừa đính kèm gần nhất thì không đính kèm lại.
+- Bấm một **thẻ gợi ý** là **gửi ngay** câu đó; nội dung bạn đang gõ dở trong ô nhập được giữ nguyên.
+- **Viết phản hồi email/ticket:** cứ nhờ bằng lời (vd. "viết phản hồi email này, báo họ hoàn tiền trong 3 ngày"). Trên trang giống thư/helpdesk (Gmail, Outlook, Freshdesk, Zendesk…, nhận biết qua tên miền, đường dẫn và tiêu đề tab) còn có thẻ **✉️ Viết phản hồi** điền sẵn câu mồi vào ô nhập để bạn gõ tiếp ý cần trả lời. Bản nháp viết **theo ngôn ngữ của tin cần trả lời** (trừ khi bạn yêu cầu khác) và dùng `[chỗ trống]` cho thông tin không có. Hướng dẫn soạn thư chỉ áp dụng cho đúng tin nhắn xin viết phản hồi: câu hỏi sau đó được trả lời bình thường.
+- AI trả lời theo ngôn ngữ của câu bạn nhắn; khi sửa một bản nháp thì giữ ngôn ngữ và định dạng của bản đó.
+- Nếu không đọc được nội dung trang và cũng không có đoạn bôi đen nào, tab báo lỗi và **không gửi** câu hỏi (không để AI trả lời như thể chưa thấy trang).
 - Trả lời hiện dần từng chữ; `Shift+Enter` xuống dòng; nút **Dừng** cắt giữa lúc trả lời nhưng giữ lại phần đã viết; mỗi câu trả lời có nút **Sao chép**.
 - **Chuyển tab không làm dừng câu trả lời:** đang nhờ viết email ở tab này mà bạn sang tab khác (vd. đọc email khác) thì AI vẫn viết tiếp cho tab cũ; quay lại là thấy email đã viết xong (hoặc chữ đang hiện tiếp). Mỗi tab có hội thoại riêng nên vẫn hỏi được ở tab mới trong lúc đó. Chỉ khi đóng Side Panel hoặc bấm **Dừng** thì câu trả lời mới dừng.
-- Hội thoại nhiều lượt giữ nguyên ngữ cảnh, lưu tạm **theo từng trang** trong bộ nhớ phiên (mất khi đóng trình duyệt) — đóng và mở lại Side Panel trên cùng trang vẫn tiếp tục được. Nút ⟳ đọc lại nội dung trang, nút 🗑 xoá hội thoại ngay.
-- AI trả lời theo ngôn ngữ của câu hỏi bạn gõ.
-- Dưới mỗi câu trả lời có nút **Lưu làm mẫu**: lưu email bạn ưng ý (tối đa 3 mẫu) để những lần viết phản hồi sau AI viết theo văn phong đó. Xem và xoá mẫu trong tab **Cài đặt** → **Cá nhân hoá AI**.
+- Hội thoại lưu tạm **theo từng trang** trong bộ nhớ phiên (mất khi đóng trình duyệt), đóng và mở lại Side Panel trên cùng trang vẫn tiếp tục được. AI nhận 20 lượt gần nhất. Nút 🗑 xoá hội thoại ngay.
+- Sau khi đã nhờ viết phản hồi, dưới câu trả lời có nút **Lưu làm mẫu**: lưu email bạn ưng ý (tối đa 3 mẫu) để những lần sau AI viết theo văn phong đó. Xem và xoá mẫu trong tab **Cài đặt** → **Cá nhân hoá AI**.
 
 ### Nút tóm tắt nổi
 
@@ -149,7 +150,7 @@ Các ô tự lưu khi bạn gõ, mỗi ô tối đa 2.000 ký tự. Tất cả c
 | OpenAI | `gpt-6-luna` | Model rẻ nhất hiện tại của OpenAI |
 | Anthropic | `claude-haiku-5-5` | Gọi trực tiếp từ trình duyệt (header `anthropic-dangerous-direct-browser-access`) |
 | Google Gemini | `gemini-3.6-flash` | Có free tier trên AI Studio |
-| OpenAI-compatible | `llama3.1` @ `http://localhost:11434/v1` | Ollama / LM Studio… Với Ollama cần đặt biến môi trường `OLLAMA_ORIGINS=chrome-extension://*` |
+| OpenAI-compatible | `llama3.1` @ `http://localhost:11434/v1` | Ollama / LM Studio… Với Ollama cần đặt biến môi trường `OLLAMA_ORIGINS=chrome-extension://*`; để Hỏi đáp đọc được trang dài, tăng thêm `OLLAMA_CONTEXT_LENGTH` (mặc định chỉ 4k token trên GPU dưới 24 GB) |
 
 Tên model sửa tự do trong Cài đặt. Bộ máy dịch có thể chuyển sang **AI** (chất lượng tốt hơn với văn bản chuyên ngành, tốn token).
 
@@ -170,13 +171,13 @@ Extension **không có máy chủ riêng**, không có analytics, không thu th�
 | Tóm tắt ở chế độ **Song ngữ** (mặc định) | Thêm: bản tóm tắt tiếng Việt (không phải cả trang) để dịch sang tiếng Anh | `translate.googleapis.com` (Google Translate). Nếu Google lỗi thì gửi cho nhà cung cấp AI |
 | Tóm tắt mà AI trả lời sai ngôn ngữ (vd. trang tiếng Trung → tóm tắt tiếng Trung) | Thêm: bản tóm tắt đó để dịch sang ngôn ngữ đã chọn | Chế độ **Song ngữ**: Google Translate, lỗi thì nhà cung cấp AI. Chế độ *Tiếng Việt* / *English*: chỉ nhà cung cấp AI |
 | Bật dịch song ngữ trang, dịch đoạn chọn, dịch nhanh | Chữ của các đoạn cần dịch | Bộ máy dịch đang chọn: Google (mặc định) hoặc nhà cung cấp AI |
-| Hỏi đáp về trang (tab **Hỏi đáp**) | Câu hỏi của bạn + tiêu đề, URL, chữ của trang (tối đa 20.000 ký tự) + đoạn bạn đang bôi đen (nếu có, tối đa 8.000 ký tự) + bản tóm tắt đang xem (nếu có) + các lượt hội thoại trước | Nhà cung cấp AI bạn chọn |
+| Hỏi đáp về trang (tab **Hỏi đáp**) | Câu hỏi của bạn + tiêu đề, URL, chữ đang hiển thị của trang kể cả trong iframe (tối đa 100.000 ký tự) + đoạn bạn bôi đen kèm tin nhắn (tối đa 8.000 ký tự mỗi đoạn) + bản tóm tắt đang xem (nếu có) + các lượt hội thoại trước | Nhà cung cấp AI bạn chọn |
 | Tóm tắt hoặc Hỏi đáp khi đã điền mục **Cá nhân hoá AI** | Thêm: hướng dẫn chung (tóm tắt và Hỏi đáp); quy tắc viết email và bộ nhớ (Hỏi đáp); mẫu email đã lưu (khi nhờ viết phản hồi) | Nhà cung cấp AI bạn chọn |
 | Kiểm tra kết nối | Một câu kiểm tra ngắn | Nhà cung cấp AI |
 | Tải danh sách model miễn phí / để trống ô Model | Không gửi dữ liệu của bạn (chỉ đọc danh sách model công khai) | `openrouter.ai` |
 
 - **Chỉ mở trang thì không gửi gì.** Nút nổi chỉ dựng giao diện. Nội dung trang chỉ được đọc khi chính bạn bấm, và script của trang web không thể "bấm hộ" (extension bỏ qua mọi thao tác giả).
-- **Kết quả tóm tắt** và **hội thoại Hỏi đáp** (kèm chữ của trang đã đọc cho tab đó) chỉ lưu tạm trong bộ nhớ phiên (`chrome.storage.session`) và mất khi đóng trình duyệt; xoá hội thoại bằng nút 🗑 trong tab Hỏi đáp.
+- **Kết quả tóm tắt** và **hội thoại Hỏi đáp** (kèm các đoạn bạn đã bôi đen; chữ của trang không được lưu) chỉ lưu tạm trong bộ nhớ phiên (`chrome.storage.session`) và mất khi đóng trình duyệt; xoá hội thoại bằng nút 🗑 trong tab Hỏi đáp.
 - **Model miễn phí:** dữ liệu gửi đi tuân theo chính sách của từng nhà cung cấp. Một số model miễn phí trên OpenRouter có thể được nhà cung cấp lưu lại hoặc dùng để huấn luyện; hãy xem phần cài đặt quyền riêng tư trong tài khoản OpenRouter.
 - **Nội dung nhạy cảm** (email, tài liệu nội bộ), nên chọn một trong các cách sau:
   - dùng key trả phí của nhà cung cấp có cam kết không lưu dữ liệu;
@@ -198,6 +199,14 @@ Extension **không có máy chủ riêng**, không có analytics, không thu th�
 - Tóm tắt đoạn bôi đen chỉ đọc vùng chọn ở trang chính (không đọc vùng chọn trong iframe hay trong ô nhập liệu).
 
 ## Thay đổi
+
+### v1.3.13
+- **Hỏi đáp làm đúng điều bạn nhắn:** câu của bạn là chỉ thị, trang chỉ là tệp đính kèm. Nhờ viết email một lần không còn khiến các câu hỏi sau bị trả lời theo kiểu soạn thư.
+- **Trang dài** (tới 100.000 ký tự mỗi lần gửi) không còn bị cắt mất phần cuối; dài hơn nữa thì gửi các đoạn liên quan và báo cho bạn.
+- AI đọc lại trang mỗi lần gửi (kể cả iframe, bình luận); bỏ nút ⟳.
+- Đoạn bôi đen đi kèm đúng tin nhắn và hiện thành trích dẫn.
+- Giao diện chat mới: câu trả lời hiển thị rộng, ô nhập nằm sát đáy; thẻ ✉️ chỉ hiện ở trang thư/helpdesk, bỏ các nút phong cách.
+- Chọn model miễn phí tự động ưu tiên model đọc được trang dài.
 
 ### v1.3.12
 - **Viết email phản hồi đúng ý bạn hơn:** thẻ **✉️ Viết phản hồi** giờ là "**Nội dung cần trả lời:**" – gõ ý cần nói (vd. "báo họ hoàn tiền trong 3 ngày"), AI dùng đúng dữ kiện bạn đưa thay vì đổi thành `[ngày]`. Yêu cầu của lượt này luôn thắng quy tắc email, mẫu email và mặc định ngắn gọn đã lưu.
