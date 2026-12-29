@@ -202,6 +202,9 @@ The extension has **no server of its own**, no analytics, and collects no data. 
 
 ## Changelog
 
+### v1.3.14
+- **UI fix:** the **Translate selection** popup in dark mode with reduced transparency enabled no longer shows light text on a white background (hard to read); its background now follows the dark theme.
+
 ### v1.3.13
 - **Chat does what your message asks:** your message is the instruction and the page is only an attachment. Asking for an email once no longer turns later questions into email drafting.
 - **Long pages** (up to 100,000 characters per request) no longer lose their end; longer ones send the relevant passages and tell you.

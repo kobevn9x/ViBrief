@@ -200,6 +200,9 @@ Extension **không có máy chủ riêng**, không có analytics, không thu th�
 
 ## Thay đổi
 
+### v1.3.14
+- **Sửa lỗi giao diện:** popup **Dịch đoạn này** ở chế độ tối khi hệ thống bật giảm hiệu ứng trong suốt không còn hiện chữ sáng trên nền trắng (khó đọc); nền popup giờ theo đúng chủ đề tối.
+
 ### v1.3.13
 - **Hỏi đáp làm đúng điều bạn nhắn:** câu của bạn là chỉ thị, trang chỉ là tệp đính kèm. Nhờ viết email một lần không còn khiến các câu hỏi sau bị trả lời theo kiểu soạn thư.
 - **Trang dài** (tới 100.000 ký tự mỗi lần gửi) không còn bị cắt mất phần cuối; dài hơn nữa thì gửi các đoạn liên quan và báo cho bạn.
